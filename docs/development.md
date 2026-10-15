@@ -46,7 +46,8 @@ src/SystemHotkeys/
                             suppressed combo swallows, picks the backend for this OS
     Windows/                the WH_KEYBOARD_LL hook and its message loop
     MacOS/                  the Quartz event tap and its run loop
-    Linux/                  the evdev keyboards and the poll loop that reads them
+    Linux/                  the evdev keyboards and the poll loop that reads them, and the desktop's
+                            global shortcuts portal that swallows a suppressed combo
     HotkeyCombo.cs          held keys into the { modifiers, key } shape the combo editor stores
     BoundHotkeyCombos.cs    turns GetBindings() into the set of combos currently opted into suppression
   Localization/Strings.resx   the default-culture strings, one file per language
@@ -279,4 +280,5 @@ are plain `.resx` files, and any translator can work from a CSV export.
 - [`conformance.md`](https://github.com/Macro-Deck-App/Macro-Deck-3/blob/main/docs/plugin-development/conformance.md) - the conformance suite and its check ids
 - [`analyzers.md`](https://github.com/Macro-Deck-App/Macro-Deck-3/blob/main/docs/plugin-development/analyzers.md) - the compile-time diagnostics
 
-Macro Deck itself is licensed under Apache 2.0.
+Macro Deck itself is licensed under Apache 2.0. On Linux the plugin talks to the desktop's portal with
+[Tmds.DBus.Protocol](https://github.com/tmds/Tmds.DBus) (MIT).

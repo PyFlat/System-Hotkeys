@@ -62,16 +62,21 @@ Macro Deck needs to be in the `input` group:
 sudo usermod -aG input $USER
 ```
 
-Then log out and back in. On Linux the trigger has no **Also stop this key from reaching other apps**;
-the [user guide](https://github.com/PyFlat/System-Hotkeys/blob/main/docs/guide.md#linux) shows how to
-let your desktop hold the key back instead.
+Then log out and back in.
+
+**Also stop this key from reaching other apps** goes through your desktop on Linux: after you save the
+trigger, the desktop asks once whether Macro Deck may use the combo. KDE Plasma 5.27+, GNOME 48+ and
+Hyprland offer this. On other desktops the key still reaches the focused app; the
+[user guide](https://github.com/PyFlat/System-Hotkeys/blob/main/docs/guide.md#keeping-a-hotkey-from-reaching-other-apps-on-linux)
+has a workaround.
 
 ## Privacy
 
 The plugin sees every key you press, so to be clear: each key is compared in memory with the combos of
 your triggers and then forgotten. Nothing is recorded, saved or logged, and the plugin opens no network
 connection. The only thing it sends is the **Hotkey pressed** event, to your own Macro Deck. It uses no
-AI. On Linux, the `input` group lets every program you run read the keyboard, not only Macro Deck.
+AI. On Linux, the `input` group lets every program you run read the keyboard, not only Macro Deck, and a
+hotkey that is kept from other apps is registered with your desktop over the local session bus.
 
 ## Problems?
 
@@ -79,8 +84,9 @@ AI. On Linux, the `input` group lets every program you run read the keyboard, no
   still does not work after a few seconds, restart Macro Deck.
 - **Nothing fires on Linux.** Add yourself to the `input` group and log in again, see [Linux](#linux).
   **Check again** on the problem in Macro Deck's **Integrations** page confirms it.
-- **The key still reaches the app.** On macOS, Macro Deck also needs **Accessibility**. Some games with
-  anti-cheat or exclusive keyboard input see the key anyway.
+- **The key still reaches the app.** On macOS, Macro Deck also needs **Accessibility**. On Linux, allow
+  the combo in your desktop's dialog, or use **Open shortcut settings** on the warning in Macro Deck's
+  **Integrations** page. Some games with anti-cheat or exclusive keyboard input see the key anyway.
 - **Linux: the key labelled `Z` fires as `Y`.** Linux sees letters by their position on a US keyboard.
   Record the combo instead of picking it by hand.
 - **A hotkey with Fn does not work.** The keyboard handles Fn itself, so the computer only sees the key

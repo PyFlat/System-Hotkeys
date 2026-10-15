@@ -60,8 +60,9 @@ Every time the bound triggers change, the plugin logs `Suppressing N bound hotke
 Information level. Check the log viewer first if suppression seems to have no effect: it says how many
 combos the plugin currently intercepts.
 
-On macOS this needs the Accessibility permission, see [macOS](#macos). On Linux the plugin never
-swallows a key itself; [Linux](#linux) shows how to let the desktop do it.
+On macOS this needs the Accessibility permission, see [macOS](#macos). On Linux your desktop swallows
+the key for the plugin, after asking you once, see
+[Keeping a hotkey from reaching other apps on Linux](#keeping-a-hotkey-from-reaching-other-apps-on-linux).
 
 This works for the large majority of applications, games included, but a keyboard hook is not
 guaranteed to reach every input path: a title using exclusive DirectInput or kernel-level anti-cheat
@@ -130,22 +131,39 @@ then log out and back in. Without it nothing fires, and the integration shows a 
 Macro Deck's Integrations page; **Check again** there confirms the fix. The plugin looks for keyboards every few seconds, so a keyboard plugged in later is picked up without a
 restart.
 
-The plugin only ever reads on Linux, so the trigger does not offer
-[Also stop this key from reaching other apps](#keeping-a-hotkey-from-reaching-other-apps) there; the
-**Hotkey** field's description points here instead. Let the desktop swallow the key: bind the same
-combo to a command that does nothing in your desktop's own shortcut settings. The desktop then keeps the
-key from the focused app, and the plugin still sees it, because it reads the keyboard below the desktop.
-For example:
+### Keeping a hotkey from reaching other apps on Linux
 
-- **GNOME:** Settings > Keyboard > Keyboard Shortcuts > Custom Shortcuts, command `true`
-- **KDE Plasma:** System Settings > Shortcuts > Add New > Command or Script, command `true`
+Reading evdev never takes a key away from anyone, so for
+[Also stop this key from reaching other apps](#keeping-a-hotkey-from-reaching-other-apps) the plugin
+hands the combo to your desktop through its global shortcuts portal, the same kind of permission
+dialog Macro Deck shows when it sends keys. Turn the toggle on and save, and the desktop asks once
+whether Macro Deck may use that combo. Allow it, and from then on the desktop swallows the key and
+tells the plugin, so the trigger fires and the focused app never sees it. The desktop remembers the
+answer, so it only asks again for a combo it has not seen before. This needs no `input` group: such a
+hotkey fires through the desktop even while Macro Deck cannot read the keyboard.
+
+KDE Plasma (5.27 or newer), GNOME (48 or newer) and Hyprland offer this. If you decline, or your
+desktop does not offer it (Sway and other wlroots desktops, X11 window managers), the hotkey still fires
+but the focused app sees the key too, and the integration shows a warning in Macro Deck's Integrations
+page. **Open shortcut settings** there opens your desktop's settings for Macro Deck's shortcuts, where a
+declined one can be given its key after all. On a desktop without the portal, bind the combo to a
+command that does nothing in the desktop's own shortcut settings instead - the desktop then swallows
+it, and the plugin still sees it, because it reads the keyboard below the desktop:
+
 - **Sway:** `bindsym Ctrl+F3 exec true`
-- **Hyprland:** `bind = CTRL, F3, exec, true`
+- **Other desktops:** a custom shortcut running the command `true`
+
+Two things differ from Windows and macOS:
+
+- The desktop swallows the combo everywhere: a trigger scoped to a device, profile or folder still only
+  fires there, but the key is kept from other apps in every folder.
+- The desktop has the last word on the key. If you change the combo in its dialog or settings, the
+  trigger fires on the key you picked there.
 
 A fullscreen game or virtual machine that asks the desktop to pass every shortcut through to it
 (Wayland's "inhibit shortcuts") still receives the key while it has focus.
 
-Differences from Windows:
+Other differences from Windows:
 
 - Letters are recorded by their position on a US keyboard, not by what your layout prints there: on a
   German keyboard the key labelled `Z` fires as `Y`. Record the combo rather than picking it by hand if
@@ -163,4 +181,6 @@ completes. It uses no AI.
 
 On Linux, membership in the `input` group (see [Linux](#linux)) lets every program you run read the
 keyboard, not only Macro Deck. That is how evdev access works and not something the plugin can narrow
-down.
+down. For a hotkey that keeps its key from other apps, the plugin also talks to your desktop's portal
+over the local D-Bus session bus: it registers the combo and is told when it is pressed. Nothing leaves
+the machine.

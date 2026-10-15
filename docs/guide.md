@@ -96,12 +96,12 @@ app's own window) can never match a Device filter, only Profile and Folder.
 macOS only lets an app see keys pressed in other apps once you allow it. The plugin runs inside Macro
 Deck, so the permission goes to **Macro Deck**, under **System Settings > Privacy & Security**:
 
-- **Input Monitoring** is enough for hotkeys to fire. Without it nothing fires; the plugin shows a
-  notification saying so, and asks macOS to list Macro Deck there.
+- **Input Monitoring** is enough for hotkeys to fire. Without it nothing fires; the integration shows
+  a problem saying so in Macro Deck's Integrations page, and asks macOS to list Macro Deck there.
 - **Accessibility** is needed as well for
   [Also stop this key from reaching other apps](#keeping-a-hotkey-from-reaching-other-apps). Without it
-  hotkeys still fire, but the focused app sees the key too. The plugin shows a notification only once a
-  trigger actually asks for suppression.
+  hotkeys still fire, but the focused app sees the key too. The integration shows a warning about it
+  only once a trigger actually asks for suppression.
 
 The plugin checks again every few seconds, so a newly granted permission takes effect without a
 restart, and taking Accessibility away drops it back to watching only. If it does not, restart Macro
@@ -126,8 +126,8 @@ user running Macro Deck to be in the `input` group:
 sudo usermod -aG input $USER
 ```
 
-then log out and back in. Without it nothing fires, and the plugin shows a notification saying so. The
-plugin looks for keyboards every few seconds, so a keyboard plugged in later is picked up without a
+then log out and back in. Without it nothing fires, and the integration shows a problem saying so in
+Macro Deck's Integrations page; **Check again** there confirms the fix. The plugin looks for keyboards every few seconds, so a keyboard plugged in later is picked up without a
 restart.
 
 The plugin only ever reads on Linux, so the trigger does not offer

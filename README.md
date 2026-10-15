@@ -50,8 +50,8 @@ Settings > Privacy & Security**:
 - **Input Monitoring**, so that hotkeys fire at all.
 - **Accessibility** as well, if a trigger uses **Also stop this key from reaching other apps**.
 
-The plugin shows a notification when one is missing and picks up the permission a few seconds after
-you grant it.
+When one is missing, the plugin shows a problem on Macro Deck's **Integrations** page, and it picks up
+the permission a few seconds after you grant it.
 
 ## Linux
 
@@ -78,6 +78,7 @@ AI. On Linux, the `input` group lets every program you run read the keyboard, no
 - **Nothing fires on macOS.** Turn on Macro Deck under **Input Monitoring**, see [macOS](#macos). If it
   still does not work after a few seconds, restart Macro Deck.
 - **Nothing fires on Linux.** Add yourself to the `input` group and log in again, see [Linux](#linux).
+  **Check again** on the problem in Macro Deck's **Integrations** page confirms it.
 - **The key still reaches the app.** On macOS, Macro Deck also needs **Accessibility**. Some games with
   anti-cheat or exclusive keyboard input see the key anyway.
 - **Linux: the key labelled `Z` fires as `Y`.** Linux sees letters by their position on a US keyboard.

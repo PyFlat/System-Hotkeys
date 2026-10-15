@@ -39,8 +39,8 @@ src/SystemHotkeys/
   manifest.json           identity, icon and the win-x64, osx-arm64 and linux-x64 entrypoints
   macrodeck-build.json    how `macrodeck-plugin build` publishes it
   PluginIntegration.cs    the integration: the hotkey-pressed event, its combo and suppress-toggle
-                          parameters, and reading them back through IEventPublisher.GetBindings
-  HookAccessNotifications.cs   tells the user which OS permission the hook is missing
+                          parameters, reading them back through IEventPublisher.GetBindings, and the
+                          integration issues for a missing OS permission
   Hotkeys/                the keyboard hook itself
     KeyboardHook.cs         the platform-neutral half: detects a completed combo, decides what a
                             suppressed combo swallows, picks the backend for this OS

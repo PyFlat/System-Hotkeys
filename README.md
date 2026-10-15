@@ -16,7 +16,7 @@ your computer. Press Alt+F1 while a game or the browser has focus, and Macro Dec
   app.
 - **Scope a hotkey** to one device, profile or folder, so the same combo can do something different in
   each folder.
-- Runs on **Windows** and **macOS** (Apple silicon).
+- Runs on **Windows**, **macOS** (Apple silicon) and **Linux** (x86-64).
 
 ## Getting started
 
@@ -26,7 +26,8 @@ your computer. Press Alt+F1 while a game or the browser has focus, and Macro Dec
 3. In the trigger's **Hotkey** field, click **Record** and press the combo.
 4. Add what should happen when the hotkey fires.
 
-On macOS, allow Macro Deck to read the keyboard first, see [macOS](#macos).
+On macOS, allow Macro Deck to read the keyboard first, see [macOS](#macos). On Linux, add yourself to
+the `input` group, see [Linux](#linux).
 
 ## Trigger options
 
@@ -52,19 +53,35 @@ Settings > Privacy & Security**:
 The plugin shows a notification when one is missing and picks up the permission a few seconds after
 you grant it.
 
+## Linux
+
+The plugin reads the keyboards directly, which works the same under Wayland and X11. The user running
+Macro Deck needs to be in the `input` group:
+
+```bash
+sudo usermod -aG input $USER
+```
+
+Then log out and back in. On Linux the trigger has no **Also stop this key from reaching other apps**;
+the [user guide](https://github.com/PyFlat/System-Hotkeys/blob/main/docs/guide.md#linux) shows how to
+let your desktop hold the key back instead.
+
 ## Privacy
 
 The plugin sees every key you press, so to be clear: each key is compared in memory with the combos of
 your triggers and then forgotten. Nothing is recorded, saved or logged, and the plugin opens no network
 connection. The only thing it sends is the **Hotkey pressed** event, to your own Macro Deck. It uses no
-AI.
+AI. On Linux, the `input` group lets every program you run read the keyboard, not only Macro Deck.
 
 ## Problems?
 
 - **Nothing fires on macOS.** Turn on Macro Deck under **Input Monitoring**, see [macOS](#macos). If it
   still does not work after a few seconds, restart Macro Deck.
+- **Nothing fires on Linux.** Add yourself to the `input` group and log in again, see [Linux](#linux).
 - **The key still reaches the app.** On macOS, Macro Deck also needs **Accessibility**. Some games with
   anti-cheat or exclusive keyboard input see the key anyway.
+- **Linux: the key labelled `Z` fires as `Y`.** Linux sees letters by their position on a US keyboard.
+  Record the combo instead of picking it by hand.
 - **A hotkey with Fn does not work.** The keyboard handles Fn itself, so the computer only sees the key
   Fn turns it into (for example numpad `+`). Record the combo to see what arrives.
 - **No hotkey fires in a password field on macOS.** macOS hides all keys from other apps there.
@@ -77,7 +94,7 @@ and the combo.
 ## More
 
 - [User guide](https://github.com/PyFlat/System-Hotkeys/blob/main/docs/guide.md): every option in
-  detail, which keys work, and the differences on macOS
+  detail, which keys work, and the differences on macOS and Linux
 - [Development](https://github.com/PyFlat/System-Hotkeys/blob/main/docs/development.md): building,
   running and packing the plugin
 

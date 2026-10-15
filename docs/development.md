@@ -7,8 +7,8 @@ steps). Read it before making a non-trivial change, human or AI.
 ## Build and test
 
 Requirements: the .NET SDK 10.0, and a running Macro Deck desktop app only if you want to
-[debug interactively](#run-and-debug-against-macro-deck). The plugin builds for Windows (win-x64) and
-macOS on Apple silicon (osx-arm64).
+[debug interactively](#run-and-debug-against-macro-deck). The plugin builds for Windows (win-x64),
+macOS on Apple silicon (osx-arm64) and Linux on x86-64 (linux-x64).
 
 ```bash
 dotnet build
@@ -24,7 +24,8 @@ The [Makefile](../Makefile) wraps the everyday commands (`make` lists them): `ma
 launch the plugin against the running Macro Deck through `macrodeck-plugin run` (pairing once, the
 credential kept in `src/SystemHotkeys/.macrodeck-dev-state/`), `make stub` against a stub host,
 `make cli` keeps the CLI at the SDK's version, `make pack` builds and inspects the artifact for this
-machine's platform (`win-x64` on Windows, `osx-arm64` on a Mac; the release workflow builds both), and
+machine's platform (`win-x64` on Windows, `linux-x64` on Linux, `osx-arm64` on a Mac; the release
+workflow builds all three), and
 `make release` tests and packs, then tags the version in `manifest.json` and pushes - the tag starts the
 release workflow. `make release VERSION=x.y.z` does the same for another version, bumping and committing
 `manifest.json` first. Either refuses a version that is not newer than the latest release tag. On
@@ -35,7 +36,7 @@ Windows it needs GNU make and Git Bash's `sh` on `PATH`.
 ```
 src/SystemHotkeys/
   Program.cs             the host builder - a few lines and a RunAsync
-  manifest.json           identity, icon and the win-x64 and osx-arm64 entrypoints
+  manifest.json           identity, icon and the win-x64, osx-arm64 and linux-x64 entrypoints
   macrodeck-build.json    how `macrodeck-plugin build` publishes it
   PluginIntegration.cs    the integration: the hotkey-pressed event, its combo and suppress-toggle
                           parameters, and reading them back through IEventPublisher.GetBindings
@@ -45,6 +46,7 @@ src/SystemHotkeys/
                             suppressed combo swallows, picks the backend for this OS
     Windows/                the WH_KEYBOARD_LL hook and its message loop
     MacOS/                  the Quartz event tap and its run loop
+    Linux/                  the evdev keyboards and the poll loop that reads them
     HotkeyCombo.cs          held keys into the { modifiers, key } shape the combo editor stores
     BoundHotkeyCombos.cs    turns GetBindings() into the set of combos currently opted into suppression
   Localization/Strings.resx   the default-culture strings, one file per language
@@ -157,7 +159,7 @@ real Kestrel server.
 
 | Command | What it does |
 | --- | --- |
-| `build` | Publishes every runtime identifier in `macrodeck-build.json` (win-x64, osx-arm64), or one with `--rid`, then packs the result. |
+| `build` | Publishes every runtime identifier in `macrodeck-build.json` (win-x64, osx-arm64, linux-x64), or one with `--rid`, then packs the result. |
 | `validate` | Checks a manifest, version directory or artifact against the real manifest reader, the JSON Schema, the permission vocabulary and declared file digests. |
 | `inspect` | Reports what installing an artifact would find - entrypoints, permissions, dependencies, conflicts, compatibility, signature shape, size. |
 | `pack` | Builds a `.macroDeckPlugin` artifact, validating the manifest first and recomputing `files[]` digests. |
@@ -180,7 +182,8 @@ app instead; for debugging with breakpoints, use the launch profile above rather
 ### Packing a release
 
 `build` is the whole path: it reads `macrodeck-build.json`, publishes each runtime identifier into its
-`runtimes/<rid>/` slot and packs the artifact. Both are framework-dependent IL, so either OS builds both.
+`runtimes/<rid>/` slot and packs the artifact. All are framework-dependent IL, so any OS builds all of
+them.
 
 ```bash
 macrodeck-plugin build --source src/SystemHotkeys --output ./artifacts

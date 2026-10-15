@@ -6,6 +6,7 @@ Everything System Hotkeys can do, in detail. For a quick start, see the [README]
 - [Keeping a hotkey from reaching other apps](#keeping-a-hotkey-from-reaching-other-apps)
 - [Scoping a hotkey to a device, profile or folder](#scoping-a-hotkey-to-a-device-profile-or-folder)
 - [macOS](#macos)
+- [Linux](#linux)
 - [Privacy](#privacy)
 
 The plugin installs a global keyboard hook and publishes a **Hotkey pressed** event whenever a
@@ -59,7 +60,8 @@ Every time the bound triggers change, the plugin logs `Suppressing N bound hotke
 Information level. Check the log viewer first if suppression seems to have no effect: it says how many
 combos the plugin currently intercepts.
 
-On macOS this needs the Accessibility permission, see [macOS](#macos).
+On macOS this needs the Accessibility permission, see [macOS](#macos). On Linux the plugin never
+swallows a key itself; [Linux](#linux) shows how to let the desktop do it.
 
 This works for the large majority of applications, games included, but a keyboard hook is not
 guaranteed to reach every input path: a title using exclusive DirectInput or kernel-level anti-cheat
@@ -114,6 +116,42 @@ Differences from Windows:
 - Caps Lock, Fn, `F21`-`F24` and the media keys can never be a combo's key.
 - Only Apple silicon Macs are supported.
 
+## Linux
+
+Wayland gives an app no way to watch keys pressed in other apps, so on Linux the plugin reads the
+keyboards directly from `/dev/input` (evdev). That works the same under Wayland and X11, but needs the
+user running Macro Deck to be in the `input` group:
+
+```bash
+sudo usermod -aG input $USER
+```
+
+then log out and back in. Without it nothing fires, and the plugin shows a notification saying so. The
+plugin looks for keyboards every few seconds, so a keyboard plugged in later is picked up without a
+restart.
+
+The plugin only ever reads on Linux, so the trigger does not offer
+[Also stop this key from reaching other apps](#keeping-a-hotkey-from-reaching-other-apps) there; the
+**Hotkey** field's description points here instead. Let the desktop swallow the key: bind the same
+combo to a command that does nothing in your desktop's own shortcut settings. The desktop then keeps the
+key from the focused app, and the plugin still sees it, because it reads the keyboard below the desktop.
+For example:
+
+- **GNOME:** Settings > Keyboard > Keyboard Shortcuts > Custom Shortcuts, command `true`
+- **KDE Plasma:** System Settings > Shortcuts > Add New > Command or Script, command `true`
+- **Sway:** `bindsym Ctrl+F3 exec true`
+- **Hyprland:** `bind = CTRL, F3, exec, true`
+
+A fullscreen game or virtual machine that asks the desktop to pass every shortcut through to it
+(Wayland's "inhibit shortcuts") still receives the key while it has focus.
+
+Differences from Windows:
+
+- Letters are recorded by their position on a US keyboard, not by what your layout prints there: on a
+  German keyboard the key labelled `Z` fires as `Y`. Record the combo rather than picking it by hand if
+  in doubt.
+- Only x86-64 (linux-x64) is supported.
+
 ## Privacy
 
 A global keyboard hook sees every key pressed on the machine, so here is exactly what the plugin does
@@ -122,3 +160,7 @@ forgotten. Nothing is recorded, written to disk or logged; the only hotkey-relat
 of suppressed combos described above. The plugin opens no network connection of its own: the only thing
 it sends anywhere is the **Hotkey pressed** event itself, to your local Macro Deck, and only when a combo
 completes. It uses no AI.
+
+On Linux, membership in the `input` group (see [Linux](#linux)) lets every program you run read the
+keyboard, not only Macro Deck. That is how evdev access works and not something the plugin can narrow
+down.

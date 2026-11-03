@@ -1,5 +1,12 @@
 # System Hotkeys
 
+<a href="https://macro-deck.app/store/com.pyflat.system-hotkeys">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.macro-deck.app/branding/Open%20in%20the%20Macro%20Deck%20Store%20Badge%20Dark.png">
+    <img alt="Open in the Macro Deck Store" src="https://assets.macro-deck.app/branding/Open%20in%20the%20Macro%20Deck%20Store%20Badge%20Light.png" height="56">
+  </picture>
+</a>
+
 A [Macro Deck 3](https://macro-deck.app/) plugin for Windows and macOS that installs a global keyboard hook and
 publishes a `hotkey-pressed` event whenever a modifier+key combination is pressed anywhere on the
 machine - press Alt+F1 while the browser has focus, and Macro Deck still sees it. This is what Macro

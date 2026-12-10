@@ -10,8 +10,9 @@ event whenever a modifier+key combination is pressed anywhere on the machine, so
 widget flow can bind to a system-wide hotkey. The hook is passive by default; a trigger can opt in to
 also swallowing its combo's trailing key, and can scope itself to one device, profile and/or folder.
 
-[README.md](README.md) is the human-facing guide: how to build, how to run against a real host, how to
-pack. This file is the rule set for writing the plugin. Read it before changing code. The template
+[README.md](README.md) is the short page for users (it is also the plugin's Macro Deck Store page, so
+keep it short and use absolute GitHub links there), [docs/guide.md](docs/guide.md) the full user guide,
+and [docs/development.md](docs/development.md) how to build, run against a real host and pack. This file is the rule set for writing the plugin. Read it before changing code. The template
 package itself is covered by
 [packaging/README.md](https://github.com/Macro-Deck-App/Macro-Deck-Plugin-Template/blob/main/packaging/README.md).
 
@@ -418,10 +419,9 @@ check going from pass to fail as a blocking regression. Most checks `SKIP` until
 capabilities.
 
 The Macro Deck packages are pinned to an exact version in `Directory.Packages.props` rather than
-floated, so the commands above need no version argument - see the comment on `MacroDeckSdkVersion` there
-for why. Only to test against SDK surface that is not published yet, pack it into `local-feed/` and
-pass `-p:MacroDeckSdkVersion=<version>` - see "Building against a local SDK build" in
-[README.md](README.md).
+floated, so the commands above need no version argument. Only to test against SDK surface that is not
+published yet, pack it into `local-feed/` - see "Building against a local SDK build" in
+[docs/development.md](docs/development.md).
 
 ## Packing a plugin release
 
@@ -456,5 +456,6 @@ match.
 - Keep changes focused; no unrelated reformatting.
 - Do not push or open a pull request unless asked.
 - Do not add AI attribution or co-author trailers.
-- Update `README.md` when the build, run, packaging or capability story changes. Update this file when a
+- Update `README.md`, `docs/guide.md` or `docs/development.md` when the capability, build, run or
+  packaging story changes. Update this file when a
   rule here stops being true.

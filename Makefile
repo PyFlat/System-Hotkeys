@@ -10,10 +10,11 @@ RUN      := $(UTF8) macrodeck-plugin run --project $(PROJECT) --state-directory 
 # $(shell): GnuWin32's make 3.81 sometimes runs $(shell) with an empty command line.
 SDK      := grep -o 'MacroDeck.Sdk" Version="[^"]*' Directory.Packages.props | cut -d'"' -f3
 TESTS    := dotnet test SystemHotkeys.slnx --configuration Release
+RID      := $(if $(filter Windows_NT,$(OS)),win-x64,$(if $(filter Linux,$(shell uname -s)),linux-x64,osx-arm64))
 
 # Shared by pack and release. release must not call $(MAKE): make runs such a line even under -n.
 PACK     := rm -f artifacts/*.macroDeckPlugin && \
-            macrodeck-plugin build --source $(PROJECT) --output ./artifacts && \
+            macrodeck-plugin build --source $(PROJECT) --rid $(RID) --output ./artifacts && \
             macrodeck-plugin inspect --artifact "$$(ls artifacts/*.macroDeckPlugin)"
 
 .DEFAULT_GOAL := help
@@ -26,7 +27,7 @@ help:
 	@echo "make run            run the plugin against the running Macro Deck"
 	@echo "make watch          the same, with hot reload / restart on every saved change"
 	@echo "make stub           run the plugin against a disposable stub host (no Macro Deck needed)"
-	@echo "make pack           build the win-x64 .macroDeckPlugin into artifacts/ and inspect it"
+	@echo "make pack           build this platform's .macroDeckPlugin ($(RID)) into artifacts/ and inspect it"
 	@echo "make conformance    run the conformance suite, report in conformance.md"
 	@echo "make update         bump every package to its newest release (review the diff)"
 	@echo "make release [VERSION=x.y.z]"

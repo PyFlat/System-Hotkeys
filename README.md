@@ -168,7 +168,8 @@ Build and tests need no Macro Deck installation. For an interactive session, use
 The [Makefile](Makefile) wraps the everyday commands (`make` lists them): `make run` / `make watch`
 launch the plugin against the running Macro Deck through `macrodeck-plugin run` (pairing once, the
 credential kept in `src/SystemHotkeys/.macrodeck-dev-state/`), `make stub` against a stub host,
-`make cli` keeps the CLI at the SDK's version, `make pack` builds and inspects the artifact, and
+`make cli` keeps the CLI at the SDK's version, `make pack` builds and inspects the artifact for this
+machine's platform (`win-x64` on Windows, `osx-arm64` on a Mac; the release workflow builds both), and
 `make release` tests and packs, then tags the version in `manifest.json` and pushes - the tag starts the
 release workflow. `make release VERSION=x.y.z` does the same for another version, bumping and committing
 `manifest.json` first. Either refuses a version that is not newer than the latest release tag. On
@@ -330,11 +331,11 @@ for more background.
 the launch profile above.
 
 ```bash
-dotnet tool install --global MacroDeck.Plugin.Cli --prerelease
+dotnet tool install --global MacroDeck.Plugin.Cli --version <SDK version>
 ```
 
-`--prerelease` is required while the 3.0 SDK is in preview: only preview versions are published, and
-`dotnet tool install` picks stable ones by default. Drop it once 3.0 ships.
+`make cli` does the same with the version from `Directory.Packages.props`. Never install with
+`--prerelease`: it picks the newest preview, which can be far ahead of the SDK this plugin builds against.
 
 The tool needs the **ASP.NET Core shared framework**, not just the .NET runtime - its stub host is a
 real Kestrel server.

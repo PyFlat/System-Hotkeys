@@ -7,17 +7,17 @@
 
     </PropertyGroup>
     <ItemGroup>
-        <PackageVersion Include="MacroDeck.Localization" Version="3.0.0" />
-        <PackageVersion Include="MacroDeck.Plugin.Analyzers" Version="3.0.0" />
-        <PackageVersion Include="MacroDeck.Plugin.Hosting" Version="3.0.0" />
-        <PackageVersion Include="MacroDeck.Plugin.Serilog" Version="3.0.0" />
-        <PackageVersion Include="MacroDeck.Plugin.Testing" Version="3.0.0" />
-        <PackageVersion Include="MacroDeck.Sdk" Version="3.0.0" />
+        <PackageVersion Include="MacroDeck.Localization" Version="3.1.1" />
+        <PackageVersion Include="MacroDeck.Plugin.Analyzers" Version="3.1.1" />
+        <PackageVersion Include="MacroDeck.Plugin.Hosting" Version="3.1.1" />
+        <PackageVersion Include="MacroDeck.Plugin.Serilog" Version="3.1.1" />
+        <PackageVersion Include="MacroDeck.Plugin.Testing" Version="3.1.1" />
+        <PackageVersion Include="MacroDeck.Sdk" Version="3.1.1" />
     </ItemGroup>
     <ItemGroup>
-        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
         <PackageVersion Include="NUnit" Version="5.0.0" />
         <PackageVersion Include="NUnit.Analyzers" Version="4.15.0" />
-        <PackageVersion Include="NUnit3TestAdapter" Version="6.3.0" />
+        <PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
     </ItemGroup>
 </Project>
